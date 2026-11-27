@@ -2960,6 +2960,9 @@ extern "C" void __cdecl PauseOnImport(UPtr snapshot);
 // A very low-frequency read-only monitor. This never modifies resource lists,
 // admits extra IDs, or blocks their normal release paths.
 #if defined(DSF_V29S_PERF_CONTROL)
+#if defined(DSF_V29S_UID_TABLE)
+#include "V29sUidTable.inc"
+#endif
 DWORD __stdcall Monitor(void*) {
 #if defined(DSF_V29S_CAPACITY_TRACE)
     CapacityStartLine();
@@ -3055,6 +3058,9 @@ DWORD __stdcall Monitor(void*) {
 #endif
 #if defined(DSF_V29S_LOGGING)
         LoggingPoll();
+#endif
+#if defined(DSF_V29S_UID_TABLE)
+        UidPoll();
 #endif
         Sleep(200u);
     }
@@ -3678,6 +3684,10 @@ extern "C" __declspec(dllexport) BOOL __stdcall DllMain(HMODULE module, DWORD re
             Log(DSFV29f_StreamHooks==2 ? "DSFV29f: stream dispatch/residency counters active.\n" : "DSFV29f: stream signature mismatch; pool/memory snapshots remain active.\n");
 #endif
             Log("DSFV29b: 150 admission + pool512 + request150/frame150 armed; awaiting pkg0 initializer.\n");
+#if defined(DSF_V29S_UID_TABLE)
+            const bool uidInstalled=UidInstall();UidLog(true,0u);
+            if(!uidInstalled)WideAllocationFailure("Unlimiter: UID table relocation unavailable; inspect UID_START.\n");
+#endif
             HANDLE worker = CreateThread(nullptr, 0, &Monitor, nullptr, 0, nullptr);
             if (worker) CloseHandle(worker);
         }

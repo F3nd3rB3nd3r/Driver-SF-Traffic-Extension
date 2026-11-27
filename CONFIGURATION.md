@@ -10,7 +10,7 @@ must contain those models. Increasing a capacity does not add models, assign
 probabilities or change the number of vehicles on the road.
 
 The files in [config](config/DriverSF_Unlimiter.ini) use the new `[Diagnostics]`
-section supported by R10. R9 and older builds reject that section; use an
+section supported by R10 and R11. R9 and older builds reject that section; use an
 updated build with these files. The memory and traffic settings retain their
 existing meanings and defaults.
 
@@ -29,7 +29,7 @@ There are three parts to the setup:
    `media/san_franciscoAI.fchunk`. Give the intended models positive weights
    in the tables used by the desired setting/frequency and locations. Equal
    weights are suitable for a variety test; the unlimiter does not change them.
-3. Install R10 and choose sufficient capacities in `DriverSF_Unlimiter.ini`.
+3. Install R11 and choose sufficient capacities in `DriverSF_Unlimiter.ini`.
    Use `RosterSource=AssetWeights` to include the additional weighted models
    in supported named-setting requests. Restart after changes.
 
@@ -42,7 +42,7 @@ largest effective request you actually use, including native models outside
 your added list. Activities and Replay also need to fit their requests.
 
 For an initial experiment, copy
-[Experimental500.ini](config/profiles/Experimental500.ini) beside the R10 ASI
+[Experimental500.ini](config/profiles/Experimental500.ini) beside the R11 ASI
 and rename it `DriverSF_Unlimiter.ini`. Its active settings are:
 
 ```ini
@@ -151,6 +151,23 @@ A320-capacity test with280 requested models
 does not establish320-model residency. The earlier18-model request phases
 also do not mean an18-capacity INI covers every mission.
 
+## R11 shared resource ID budget
+
+The [R11 build](dist/USERCAP_R11/README.md) adds one key:
+`[Limits] UidEntries=340000`. It sizes the shared native64-bit-ID registration
+table, whose original capacity is85000. It includes ID values, links, buckets,
+resource-binding slots and metadata: logical backing is `20*UidEntries+8`
+bytes, plus guards. It is independent of RequestCapacity and HashExtraEntries;
+many engine resources contribute, so it is not one entry per vehicle.
+
+R11 uses 340,000 when this key is omitted. The minimum is 85,000 and signed
+allocation arithmetic is checked. The campaign test peaked at 89,090 live
+entries. R11 logs current and projected peak counts and integrity failures.
+[Campaign results](analysis/USERCAP_R11_RUN26716_CAMPAIGN_2026-11-27.md)
+
+**R10 and earlier reject UidEntries.** Restore your previous INI when returning
+to R10.
+
 ## Logging
 
 ```ini
@@ -164,7 +181,7 @@ LogLevel=1
 |1, default|Startup, traffic changes, roster IDs, first READY checkpoints, Replay snapshot events and periodic summaries, plus essential failures. Ordinary summaries are sampled about every30seconds. |
 |2|Full diagnostic records at the existing frequencies, including per-model data, detailed counters, reader samples and preview-suppression records. Use this when investigating a problem. |
 
-The output is `%TEMP%/DSFV29s_usercap_r10_<PID>.log`. Keep the log from the
+R11 writes to `%TEMP%/DSFV29s_usercap_r11_<PID>.log`. Keep the log from the
 same process as any dump and note the transition/activity that failed.
 
 Every level retains fatal/refusal records, guards and relevant nonzero failure

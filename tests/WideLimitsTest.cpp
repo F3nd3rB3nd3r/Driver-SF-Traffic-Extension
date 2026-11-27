@@ -266,6 +266,11 @@ static void FullStartup(){
     ArenaReuseStartLine();BaselineInstall();CHECK(g_baselineInstalled);NotifyInstall();CHECK(g_notifyStatus==1);ParkInstall();CHECK(g_parkStatus==1);
     ReplayInstall();CHECK(g_replayStatus==1);PauseInstall();CHECK(g_pauseStatus==1);SCInstall();CHECK(g_scStatus==1);RFInstall(true);CHECK(g_rfStatus==1);RegMapStartLine();AudioProbeStartLine();
     CHECK(IndexedPendingRedirectIntact() && ArenaReuseStartup());
+#if defined(DSF_V29S_UID_TABLE)
+    // Earlier routine-slice tests created a fixture-owned fake root. Discard
+    // that fixture pointer to model the real pre-root installation contract.
+    Write32(Address(kRootPtr),0u);CHECK(UidInstall());UidLog(true,0u);CHECK(g_uidStatus==1 && UidGuards());
+#endif
     Say("PASS full cold startup capacity=");Number(g_limits.requests);Say("\n");ExitProcess(0u);
 }
 extern "C" void WideTestMain(){

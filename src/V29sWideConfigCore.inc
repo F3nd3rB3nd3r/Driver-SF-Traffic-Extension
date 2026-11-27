@@ -3,6 +3,9 @@
 #if defined(DSF_V29S_LOGGING)
 #include "V29sLoggingConfig.inc"
 #endif
+#if defined(DSF_V29S_UID_TABLE)
+#include "V29sUidConfig.inc"
+#endif
 struct GenericLimits {
     U32 requests,audioModels,audioSlots,audioMiB,replayMiB,retained,assetWeights;
     bool valid;const char* reason;
@@ -58,6 +61,9 @@ static GenericLimits GenericValidate(GenericLimits v){
 }
 static GenericLimits GenericParse(const char* bytes,U32 size){
     GenericLimits v={150,192,2048,64,1,256,1,true,"configured",0,0,0,0,0,0,0,0,0};
+#if defined(DSF_V29S_UID_TABLE)
+    U32 uidEntries=340000u;
+#endif
 #if defined(DSF_V29S_LOGGING)
     U32 diagnosticLevel=1u;
 #endif
@@ -76,6 +82,9 @@ static GenericLimits GenericParse(const char* bytes,U32 size){
         const char* names[]={"RequestCapacity","AudioModelEntries","GlobalAudioEntries","DefaultAudioMiB","ReplayReaderMiB","ReplayRetainedReferences","ModelSlots","ObjectEntries","DefinitionEntries","PendingEntries","CallbackEntriesPerGroup","CleanupEntries","ResourceCollectionEntries","IndexedReferenceEntries","HashExtraEntries"};
         U32* fields[]={&v.requests,&v.audioModels,&v.audioSlots,&v.audioMiB,&v.replayMiB,&v.retained,&v.models,&v.objects,&v.definitions,&v.pending,&v.callbacks,&v.cleanup,&v.collection,&v.indexed,&v.hashExtra};
         if(section==1u){for(U32 i=0;i<15u;++i)if(GenericEqual(p,ke,names[i])){key=i+1u;dest=fields[i];break;}}
+#if defined(DSF_V29S_UID_TABLE)
+        if(section==1u && GenericEqual(p,ke,"UidEntries")){key=18u;dest=&uidEntries;}
+#endif
         else if(section==2u && GenericEqual(p,ke,"RosterSource"))key=16u;
 #if defined(DSF_V29S_LOGGING)
         else if(section==3u && GenericEqual(p,ke,"LogLevel")){key=17u;dest=&diagnosticLevel;}
@@ -84,12 +93,20 @@ static GenericLimits GenericParse(const char* bytes,U32 size){
         if(key==16u){if(GenericEqual(p,e,"Native"))v.assetWeights=0;else if(GenericEqual(p,e,"AssetWeights"))v.assetWeights=1;else return GenericReject(v,"unknownRosterSource");}
         else if(!GenericNumber(p,e,*dest) || (!*dest && key!=17u))return GenericReject(v,"invalidInteger");
     }
+#if defined(DSF_V29S_UID_TABLE)
+    if(uidEntries<85000u || !WideSize(uidEntries,20u,65536u))return GenericReject(v,"uidTableLayout");
+#endif
 #if defined(DSF_V29S_LOGGING)
     if(diagnosticLevel>2u)return GenericReject(v,"diagnosticLogLevel");
-    v=GenericValidate(v);if(v.valid)g_diagnosticLevel=diagnosticLevel;return v;
-#else
-    return GenericValidate(v);
 #endif
+    v=GenericValidate(v);if(v.valid){
+#if defined(DSF_V29S_LOGGING)
+        g_diagnosticLevel=diagnosticLevel;
+#endif
+#if defined(DSF_V29S_UID_TABLE)
+        g_uidEntries=uidEntries;
+#endif
+    }return v;
 }
 static U32 GenericRequestStorage(){return WideMax(50u,g_limits.requests);}
 static U32 GenericParkStride(){return GenericRequestStorage()*4u+4u;}

@@ -1,31 +1,30 @@
 {
-  "revision": 5,
-  "updated": "2026-11-18",
-  "name": "USERCAP_R10",
+  "revision": 6,
+  "updated": "2026-11-27",
+  "name": "USERCAP_R11",
   "solution": "DriverSF_V29s_NATIVE_TRACE.slnx",
   "project": "DriverSF_V29s_ARENA_REUSE.vcxproj",
   "configuration": "Release",
   "platform": "Win32",
-  "asi": "dist/USERCAP_R10/DriverSF_Unlimiter_USERCAP_R10.asi",
-  "bytes": 327168,
-  "sha256": "11df34ddf0700f9032f5f75d7e8e71547c366d89b6b7384ce853ac63b96825f9",
-  "published_commit": "9900ef5595fefe6081356d277212a026f076f46d",
+  "asi": "dist/USERCAP_R11/DriverSF_Unlimiter_USERCAP_R11.asi",
+  "bytes": 340992,
+  "sha256": "f57e6641f6acdee097e128dd8d05179e8a32d05e4316433dc8531d5ebaa02389",
   "configuration_guide": "CONFIGURATION.md",
-  "default_ini": "config/DriverSF_Unlimiter.ini",
+  "default_ini": "dist/USERCAP_R11/profiles/Baseline150.ini",
   "default_request_capacity": 150,
   "default_model_slots": 160,
+  "default_uid_entries": 340000,
+  "tested_ini": "dist/USERCAP_R11/DriverSF_Unlimiter.ini",
   "live_evidence": {
-    "broad_activity_lifecycle": "R9 run26476; 280 actual models; 49m35s and normal Quit",
-    "headroom": "R9 run7044; 320 capacity, 280 actual models",
-    "r10_story": "run20268; 320 capacity, 280 actual models; summary mode",
-    "r10_replay": "run23108; 4MiB reader and matching 280-model import/restore; summary mode; positive user report"
+    "campaign": "analysis/USERCAP_R11_RUN26716_CAMPAIGN_2026-11-27.md",
+    "replay": "analysis/USERCAP_R11_RUN12408_REPLAY_2026-11-27.md"
   },
   "limitations": [
+    "R11 live tests used 280 models with 320 request slots.",
+    "Original AI with the 150-capacity profile awaits a separate R11 live smoke test.",
     "Actual 500/700/1000-model gameplay unverified.",
-    "Lua traffic switching does not establish all-chapter mission/progression coverage.",
-    "Nonzero traffic-frequency coverage remains separate.",
-    "READY alone does not certify drawable residency; reduced logs are not full-trace certification.",
-    "One local native 16-event audio refusal in run23108 lacks an observed audible symptom."
+    "Campaign evidence combines R10 through Chapter 5 and the R11 continuation.",
+    "READY records measure streaming checkpoints. Level-1 logs record summaries."
   ],
   "archive": "archive/retired_2026-11-18",
   "previous_archive": "archive/retired_2026-11-06"

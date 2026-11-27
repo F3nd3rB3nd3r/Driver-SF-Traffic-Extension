@@ -64,7 +64,12 @@ static void Policy(){
     ResetLogging(0);CHECK(!LoggingAllow(status,1000));CHECK(LoggingAllow("DSFV29s_LOGGING_START level=0 fullTrace=0\n",0));
 }
 static void Backend(){
-    ResetLogging(0);const char* file="analysis/logging_r10_2026-11-18/backend_capture.log";
+    ResetLogging(0);
+#if defined(DSF_V29S_UID_TABLE)
+    const char* file="analysis/uid_table_r11_2026-11-20/backend_capture.log";
+#else
+    const char* file="analysis/logging_r10_2026-11-18/backend_capture.log";
+#endif
     HANDLE f=CreateFileA(file,0xC0000000u,3u,nullptr,2u,0u,nullptr);CHECK(f!=reinterpret_cast<HANDLE>(0xFFFFFFFFu));
     g_capacityFile=f;g_capacityFileStatus=0;
     CapacityWrite("DSFV29s_BASELINE_MODEL hidden=1\n");const char* essential="DSFV29s_USERCAP_FATAL reason=fixtureOnly\n";CapacityWrite(essential);

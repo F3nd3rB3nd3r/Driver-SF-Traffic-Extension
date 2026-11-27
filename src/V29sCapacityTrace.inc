@@ -79,7 +79,11 @@ static void CapacityOpen() {
 #if defined(DSF_V29S_STREAM_HANDLERS)
 #if defined(DSF_V29S_AUDIO_SETUP_TRACE)
 #if defined(DSF_V29S_LOGGING)
+#if defined(DSF_V29S_UID_TABLE)
+    AppendText(p,"DSFV29s_usercap_r11_",end);
+#else
     AppendText(p,"DSFV29s_usercap_r10_",end);
+#endif
 #else
     AppendText(p,"DSFV29s_usercap_r9_",end);
 #endif

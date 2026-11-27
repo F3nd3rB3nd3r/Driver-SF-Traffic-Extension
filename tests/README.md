@@ -1,4 +1,11 @@
-# Current R10 fixtures
+# Current R11 UID test and retained fixtures
+
+`UidTableTest.cpp` executes copied native UID methods and actual direct value/
+binding access instructions above85000 slots. It covers full-table/corrupt-state
+guards, cold/signature/root refusal and the seven bridges. See
+[R11 audit/test](../analysis/USERCAP_R11_UID_AUDIT_AND_TEST_2026-11-20.md).
+
+## Retained R10 fixtures
 
 - `LoggingPolicyTest.cpp`: production parser/output policy, capacities unchanged
   across log levels, essential failure retention, summary timing/roster/READY

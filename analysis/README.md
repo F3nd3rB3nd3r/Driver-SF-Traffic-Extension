@@ -1,6 +1,15 @@
 # Current evidence and retained prerequisites
 
-The published candidate is **USERCAP_R10**. Start with these reports:
+The [R11 campaign run](USERCAP_R11_RUN26716_CAMPAIGN_2026-11-27.md) reached
+89,090 live IDs with zero UID guard failures. The player finished the campaign
+after the Chapter 5 handoff. See the
+[R11 UID audit](USERCAP_R11_UID_AUDIT_AND_TEST_2026-11-20.md) for the change
+following the [Chapter 5 Shift crash](USERCAP_R10_PLAYTHROUGH41664_CRASH_2026-11-20.md).
+
+[R11 Replay run 12408](USERCAP_R11_RUN12408_REPLAY_2026-11-27.md) covered the
+4 MiB reader, six matching 280-model traffic restores and Replay cleanup.
+
+The current candidate is **USERCAP_R11**. Earlier validation is listed below.
 
 | Report | Relevance |
 | --- | --- |

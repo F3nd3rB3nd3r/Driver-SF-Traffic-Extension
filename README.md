@@ -12,16 +12,17 @@ For a larger roster, start with the
 It explains the individual budgets and includes an explicitly untested example
 INI; the current gameplay evidence still covers actual rosters up to 280 models.
 
-The current repository candidate is **USER CAP R10** with optional verbose
-output. Its [downloadable files and installation instructions](dist/USERCAP_R10/README.md)
-are in `dist/USERCAP_R10/`, including the tested ASI, baseline INI and optional
-profiles. The active Release/Win32 project builds to `build/v29s_usercap_r10/`.
-The last broadly activity/Replay-tested build is **R9**, preserved in
-`dist/USERCAP_R9/`. The [first R10 Story/summary smoke run](analysis/USERCAP_R10_RUN20268_RESULTS_2026-11-18.md)
-now verifies successful280-model loading and compact real-game output. The
-[R10 Replay smoke run](analysis/USERCAP_R10_RUN23108_REPLAY_2026-11-18.md)
-also exercises4MiB reader backing and280-model import/restore with a positive
-user report. These are summary-mode smoke results, not full-trace certification.
+**USERCAP_R11** is the current repository candidate. It expands the shared
+resource ID table to 340,000 entries by default and logs usage. The tested
+configuration uses 280 models with the Headroom320 INI. The package also
+includes the 150-capacity starting profile.
+[Download and installation instructions](dist/USERCAP_R11/README.md)
+
+The player completed the campaign after switching to R11 in Chapter 5. The
+ID table reached 89,090 live entries, above the original 85,000-entry limit.
+The Replay test restored all 280 models and closed the reader cleanly.
+[Campaign results](analysis/USERCAP_R11_RUN26716_CAMPAIGN_2026-11-27.md) ·
+[Replay results](analysis/USERCAP_R11_RUN12408_REPLAY_2026-11-27.md)
 
 R9 completed the [49-minute combined test](analysis/USERCAP_R9_RUN26476_RESULTS_2026-11-18.md)
 and the [Headroom320 test](analysis/USERCAP_R9_RUN7044_RESULTS_2026-11-18.md).
@@ -42,9 +43,10 @@ Enable one traffic-extension ASI and put `DriverSF_Unlimiter.ini` beside it.
 Restart after changes. Missing assets, incorrect IDs or probabilities are not
 fixed by increasing memory budgets. There is no universal MiB-per-car formula.
 
-For development, `scripts/test_logging_policy.py` exercises the output policy,
-parser, retained audio ABI and copied-image storage/startup paths. It never
-starts the game. `scripts/analyze_generic_limits_log.py` checks supplied logs;
+For development, the active Release/Win32 target writes R11 to
+`build/v29s_usercap_r11/`. `scripts/test_uid_table.py` exercises native UID
+routine fixtures, cold startup, audio and logging. It never starts the game.
+`scripts/analyze_generic_limits_log.py` checks supplied logs;
 reduced logging is explicitly insufficient for a full-trace certification.
 Earlier verifiers remain pinned to their original revisions and prerequisites;
 see [scripts/README.md](scripts/README.md) and [tests/README.md](tests/README.md).
@@ -54,6 +56,6 @@ Do not run old experiments as active build entry points. The dated archive
 preserves earlier paths/bytes and is not a second active build tree.
 
 The [2026-11-18 cleanup](analysis/WORKSPACE_CLEANUP_2026-11-18.md) replaces
-accumulated handoffs and stale baseline/index guidance with current R10 state.
+accumulated handoffs and baseline guidance with the R10 state at the time.
 Superseded documents and closed evidence are preserved in a verified archive;
 retained historical prerequisites are explicitly separate from current tasks.
